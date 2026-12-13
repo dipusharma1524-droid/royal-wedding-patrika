@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Wedding Invitation | Neha Weds Rahul</title>
+
+  <!-- WhatsApp / Social Media Preview -->
+  <meta property="og:title" content="॥ श्री गणेशाय नमः ॥ Wedding Invitation — Neha Weds Rahul" />
+  <meta property="og:description" content="18 April 2027 | Babu Parsauni, P/S Chautarwa, Bihar. You are cordially invited by the Sharma Family." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/couple.jpg" />
+
+  <!-- Google Fonts: Royal English (Cinzel + Playfair) + Hindi (Noto Serif Devanagari) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+Devanagari:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Background Wedding Audio -->
+  <audio id="bgMusic" src="audio/shehnai.mp3" loop preload="auto"></audio>
+
+  <!-- Floating Marigold Petals & Gold Dust Canvases -->
+  <canvas id="confettiCanvas"></canvas>
+  <canvas id="goldDustCanvas"></canvas>
+
+  <!-- ==================== ULTRA-PREMIUM SHAHI SCROLL OPENING ==================== -->
+  <div id="gateOverlay" class="gate-overlay">
+    <div class="scroll-ambient-glow"></div>
+
+    <div class="scroll-scene">
+      <div class="scroll-top-mantra">॥ श्री गणेशाय नमः ॥</div>
+      <div id="vipGuestBannerScroll" class="vip-guest-banner hidden"></div>
+
+      <div class="shahi-scroll" id="scrollStage">
+        <!-- Top Carved Gold & Teakwood Roller -->
+        <div class="scroll-roller roller-top">
+          <div class="roller-cap cap-left"></div>
+          <div class="roller-rod">
+            <div class="roller-ring ring-left"></div>
+            <div class="roller-ring ring-right"></div>
+          </div>
+          <div class="roller-cap cap-right"></div>
+          <!-- Hanging Silk Tassels -->
+          <div class="silk-tassel tassel-left"></div>
+          <div class="silk-tassel tassel-right"></div>
+        </div>
+
+        <!-- Parchment Body (Expands Vertically on Tap) -->
+        <div class="scroll-parchment">
+          <div class="parchment-border">
+            <!-- Closed State: Royal Ribbon & Ganesh Wax Seal -->
+            <div class="scroll-closed-ui" id="scrollClosedUI">
+              <div class="silk-ribbon"></div>
+              <button id="openScrollBtn" class="wax-seal-btn" aria-label="Unroll Royal Invitation">
+                <div class="seal-aura"></div>
+                <svg viewBox="0 0 120 120" class="ganesh-seal-svg" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="royalGoldSeal" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff8d6"/>
+                      <stop offset="55%" stop-color="#e0b84c"/>
+                      <stop offset="100%" stop-color="#8a5c10"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="60" cy="60" r="56" fill="url(#royalGoldSeal)" stroke="#4a0d14" stroke-width="3.5"/>
+                  <circle cx="60" cy="60" r="47" fill="#5c121b" stroke="#f7dc88" stroke-width="2" stroke-dasharray="4 3"/>
+                  <path d="M60 24 C50 24, 44 31, 46 39 C40 41, 35 47, 36 55 C37 62, 43 65, 48 63 C49 71, 55 76, 61 76 C66 76, 70 79, 68 84 C66 88, 60 88, 57 85 C54 89, 59 95, 67 93 C74 91, 77 83, 74 75 C72 70, 67 68, 64 67 C71 66, 79 62, 81 54 C83 46, 77 40, 71 39 C74 31, 69 24, 60 24 Z" fill="#f7dc88"/>
+                  <circle cx="53" cy="48" r="2.5" fill="#5c121b"/>
+                  <circle cx="67" cy="48" r="2.5" fill="#5c121b"/>
+                  <path d="M55 32 Q60 28 65 32" stroke="#5c121b" stroke-width="2" fill="none"/>
+                  <path d="M52 36 Q60 32 68 36" stroke="#5c121b" stroke-width="1.8" fill="none"/>
+                  <circle cx="60" cy="40" r="2.2" fill="#e6391e"/>
+                </svg>
+                <span class="unroll-hint">Tap to Unroll Royal Patrika</span>
+              </button>
+            </div>
+
+            <!-- Unrolled Preview Content -->
+            <div class="scroll-unrolled-content">
+              <p class="scroll-sub-title">SHUBH VIVAH AMANTRAN</p>
+              <div class="scroll-ornament"></div>
+              <h1 class="scroll-couple-title">Neha <span>&amp;</span> Rahul</h1>
+              <p class="scroll-date-line">Sunday, 18 April 2027</p>
+              <p class="scroll-family-line">With Blessings of the Sharma Family</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Carved Gold & Teakwood Roller -->
+        <div class="scroll-roller roller-bottom">
+          <div class="roller-cap cap-left"></div>
+          <div class="roller-rod">
+            <div class="roller-ring ring-left"></div>
+            <div class="roller-ring ring-right"></div>
+          </div>
+          <div class="roller-cap cap-right"></div>
+        </div>
+      </div>
+
+      <p class="gate-footer-text">Neha Weds Rahul &bull; 18 April 2027</p>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN PATRIKA SHELL ==================== -->
+  <div id="patrikaApp" class="patrika-app hidden">
+
+    <!-- Top Sticky Bar -->
+    <header class="top-bar">
+      <div class="brand-title">Neha &amp; Rahul</div>
+      <div class="top-actions">
+        <button id="musicToggle" class="icon-btn" title="Play / Pause Music">🔊 Music</button>
+      </div>
+    </header>
+
+    <!-- 7-Page Navigation Tabs -->
+    <nav class="page-tabs" id="pageTabs" aria-label="Invitation Pages">
+      <button class="tab-btn active" data-page="0">Patrika</button>
+      <button class="tab-btn" data-page="1">Bride &amp; Groom</button>
+      <button class="tab-btn" data-page="2">Invitation</button>
+      <button class="tab-btn" data-page="3">Our Family</button>
+      <button class="tab-btn" data-page="4">Bal Manuhar</button>
+      <button class="tab-btn" data-page="5">Events</button>
+      <button class="tab-btn" data-page="6">Venue &amp; RSVP</button>
+    </nav>
+
+    <!-- Pages Container -->
+    <main class="pages-wrapper">
+
+      <!-- PAGE 1: PATRIKA (HINDI) -->
+      <section class="patrika-page active hindi-font" data-index="0">
+        <div class="royal-card">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+
+          <p class="shree-text">॥ श्री गणेशाय नमः ॥</p>
+          <p class="shloka">
+            वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br/>
+            निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+          </p>
+
+          <div class="divider"><span>❖</span></div>
+
+          <div id="vipGuestBannerCard" class="vip-guest-banner card-vip hidden"></div>
+          <p class="intro-line">परमपिता परमेश्वर की असीम कृपा से</p>
+
+          <!-- Bride First -->
+          <div class="couple-block">
+            <h1 class="couple-name">आयुष्मती कुमारी नेहा</h1>
+            <p class="parent-line">सुपुत्री: श्री विजय शर्मा एवं श्रीमती अर्चना देवी</p>
+            <p class="address-small">बाबू परसौनी, थाना - चौतरवा, बिहार</p>
+
+            <div class="sang-badge">संग</div>
+
+            <h1 class="couple-name">आयुष्मान राहुल शर्मा</h1>
+            <p class="parent-line">सुपुत्र: श्री शशिकांत शर्मा एवं मनोरमा देवी</p>
+            <p class="address-small">शिवराजपुर, थाना - भैरोगंज, बिहार</p>
+          </div>
+
+          <div class="divider"><span>❖</span></div>
+
+          <!-- Interactive Diya Date Reveal -->
+          <div class="date-reveal-box" id="dateRevealBox">
+            <button id="revealDateBtn" class="diya-btn">
+              <span class="diya-flame">🪔</span>
+              <span>शुभ तिथि देखने हेतु दीप स्पर्श करें</span>
+            </button>
+            <div id="revealedDate" class="revealed-date hidden">
+              <p class="date-label">शुभ विवाह तिथि</p>
+              <h2 class="main-date">रविवार, 18 अप्रैल 2027</h2>
+              <button id="saveCalendarBtn" class="gold-outline-btn">📅 कैलेंडर में सेव करें</button>
+            </div>
+          </div>
+
+          <!-- Live Countdown -->
+          <div class="countdown-grid" id="countdown">
+            <div class="cd-box"><span id="cdDays">00</span><small>दिन</small></div>
+            <div class="cd-box"><span id="cdHours">00</span><small>घंटे</small></div>
+            <div class="cd-box"><span id="cdMins">00</span><small>मिनट</small></div>
+            <div class="cd-box"><span id="cdSecs">00</span><small>सेकंड</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: BRIDE & GROOM (ENGLISH) -->
+      <section class="patrika-page" data-index="1">
+        <div class="royal-card">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+
+          <h2 class="section-heading">Bride &amp; Groom</h2>
+          <p class="section-sub">Two Souls, One Beautiful Journey</p>
+
+          <div class="jharokha-grid">
+            <div class="photo-card">
+              <div class="jharokha-frame" id="bridePhotoBox"></div>
+              <h3>Neha Kumari</h3>
+              <p>Daughter of Shri Vijay Sharma &amp; Smt. Archana Devi</p>
+            </div>
+
+            <div class="photo-card">
+              <div class="jharokha-frame" id="groomPhotoBox"></div>
+              <h3>Rahul Sharma</h3>
+              <p>Son of Shri Sashikant Sharma &amp; Smt. Manorma Devi</p>
+            </div>
+          </div>
+
+          <div class="couple-wide-card">
+            <div class="wide-frame" id="couplePhotoBox"></div>
+            <p class="wide-caption">Neha Weds Rahul</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: SADAR AMANTRAN & AASHIRWAD (HINDI) -->
+      <section class="patrika-page hindi-font" data-index="2">
+        <div class="royal-card">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+
+          <h2 class="section-heading">सादर आमंत्रण</h2>
+          <p class="section-sub">स्नेह भरा निमंत्रण एवं आशीर्वाद</p>
+
+          <div class="invitation-letter">
+            <p>मान्यवर,</p>
+            <p>
+              ईश्वर की असीम अनुकंपा एवं बड़े-बुजुर्गों के आशीर्वाद से हमारी सुपुत्री
+              <strong>आयुष्मती नेहा कुमारी</strong> एवं <strong>आयुष्मान राहुल शर्मा</strong>
+              के पावन परिणय उत्सव के शुभ अवसर पर आप सपरिवार पधारकर वर-वधू को स्नेहिल
+              आशीर्वाद प्रदान करें तथा हमें स्वागत का सुअवसर दें।
+            </p>
+            <p>आपकी गरिमामयी उपस्थिति हमारी खुशियों को दोगुना कर देगी।</p>
+          </div>
+
+          <div class="divider"><span>❖</span></div>
+
+          <div class="family-box">
+            <h3>स्वागतकर्ता, दर्शनाभिलाषी एवं विनीत</h3>
+            <p class="family-tribute-line">
+              आज आँगन में शहनाइयाँ गूंज रही हैं, पर एक खाली जगह आज भी आँखों को नम कर जाती है—हमारे प्यारे <strong>स्व. श्री नथुनी शर्मा</strong> भले ही आज काया से हमारे बीच नहीं हैं, पर हर स्वागत, हर मुस्कान और हर आशीर्वाद में उनका स्नेह हमारे साथ खड़ा है।
+            </p>
+            <p class="family-names">
+              <strong>स्व. श्री नथुनी शर्मा</strong> (अदृश्य आशीर्वाद व स्नेह संग),
+              श्री गणेश शर्मा, श्री सुनील शर्मा, श्री भुलन शर्मा, श्री विजय शर्मा, श्री अभय शर्मा,
+              मुकेश शर्मा, सिपाही शर्मा, डबलू शर्मा, भीम शर्मा, कृष्ण शर्मा, दीपू शर्मा,
+              निखिल शर्मा, अमित शर्मा एवं समस्त शर्मा परिवार।
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: OUR FAMILY GALLERY (ENGLISH + TRIBUTE CARD) -->
+      <section class="patrika-page" data-index="3">
+        <div class="royal-card">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+
+          <h2 class="section-heading">Our Family</h2>
+          <p class="section-sub">Cherished Moments &amp; Blessings of the Sharma Family</p>
+
+          <div class="family-gallery" id="familyGallery"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: BAL MANUHAR - BHANJI (HINDI) -->
+      <section class="patrika-page hindi-font" data-index="4">
+        <div class="royal-card manuhar-card">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+
+          <!-- Top Header Row with Two Passport-Size Photos in Corners -->
+          <div class="manuhar-top-row">
+            <div class="bhanji-photo-wrap">
+              <div class="bhanji-frame" id="bhanji1PhotoBox"></div>
+              <span class="bhanji-label">कृति कुमारी</span>
+            </div>
+
+            <div class="manuhar-title-center">
+              <div class="manuhar-icon">🌸</div>
+              <h2 class="section-heading">बाल मनुहार</h2>
+              <p class="section-sub">नन्हे कदमों की प्यारी पुकार</p>
+            </div>
+
+            <div class="bhanji-photo-wrap">
+              <div class="bhanji-frame" id="bhanji2PhotoBox"></div>
+              <span class="bhanji-label">शान्वी (रीति)</span>
+            </div>
+          </div>
+
+          <blockquote class="manuhar-quote">
+            “मेरी प्यारी <strong>मौसी</strong> की शादी में आप सभी को जलूल-जलूल आना है!<br/>
+            मेहंदी, हल्दी और संगीत में खूब धमाल मचाना है,<br/>
+            आप नहीं आए तो हम कट्टी हो जाएंगे...<br/>
+            इसलिए सपरिवार आकर हमारी मौसी को ढेर सारा आशीर्वाद देकर जाना है!”
+          </blockquote>
+
+          <div class="manuhar-names">
+            <span>स्नेह सहित प्रतीक्षारत —</span>
+            <h3>कृति कुमारी, शान्वी कुमारी (रीति कुमारी)</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 6: WEDDING EVENTS (3D FLIP CARDS - ENGLISH + HINDI SLOGANS) -->
+      <section class="patrika-page" data-index="5">
+        <div class="royal-card">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+
+          <h2 class="section-heading">Wedding Celebrations</h2>
+          <p class="section-sub">मांगलिक उत्सव — हर पल एक नई उमंग</p>
+
+          <div class="flip-events-grid">
+            <!-- 1. Mehendi -->
+            <div class="flip-event-card fe-mehendi" onclick="this.classList.toggle('flipped')">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <span class="fe-date-tag">16 Apr 2027</span>
+                  <div class="fe-icon">🌿</div>
+                  <h3>Mehendi Ceremony</h3>
+                  <p class="fe-day">Friday &bull; Evening</p>
+                  <span class="fe-tap-hint">↻ Tap For Details</span>
+                </div>
+                <div class="flip-back">
+                  <h3>Mehendi Ceremony</h3>
+                  <p class="fe-time">⏰ Friday &bull;Evening &bull; 7:00 PM </p>
+                  <p class="fe-desc">रचे हाथों में पिया के नाम की मेहंदी, गूंजे लोकगीत और खिले हर चेहरा।</p>
+                  <div class="dress-code"><span class="dc-dot" style="background:#157347"></span> Emerald Green &amp; Gold</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Sangeet -->
+            <div class="flip-event-card fe-sangeet" onclick="this.classList.toggle('flipped')">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <span class="fe-date-tag">17 Apr 2027</span>
+                  <div class="fe-icon">🎶</div>
+                  <h3>Sangeet Celebration</h3>
+                  <p class="fe-day">Saturday &bull; 12:00 PM</p>
+                  <span class="fe-tap-hint">↻ Tap For Details</span>
+                </div>
+                <div class="flip-back">
+                  <h3>Sangeet Celebration</h3>
+                  <p class="fe-time">⏰ Saturday &bull;Afternoon &bull; 12:00 PM </p>
+                  <p class="fe-desc">ढोल-नगाड़ों की थाप, पायल की छनकार और खुशियों की झंकार।</p>
+                  <div class="dress-code"><span class="dc-dot" style="background:#1a3c6e"></span> Royal Blue &amp; Shimmer</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Haldi (Evening 6:00 PM) -->
+            <div class="flip-event-card fe-haldi" onclick="this.classList.toggle('flipped')">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <span class="fe-date-tag">17 Apr 2027</span>
+                  <div class="fe-icon">🌼</div>
+                  <h3>Haldi Ceremony</h3>
+                  <p class="fe-day">Saturday &bull; 6:00 PM</p>
+                  <span class="fe-tap-hint">↻ Tap For Details </span>
+                </div>
+                <div class="flip-back">
+                  <h3>Haldi Ceremony</h3>
+                  <p class="fe-time">⏰ Saturday &bull; Evening &bull; 6:00 PM </p>
+                  <p class="fe-desc">हल्दी के पीले रंग में घुला स्नेह, आशीर्वाद और मंगलकामनाएँ।</p>
+                  <div class="dress-code"><span class="dc-dot" style="background:#f4b400"></span> Mustard Yellow &amp; White</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Shubh Vivah -->
+            <div class="flip-event-card fe-vivah" onclick="this.classList.toggle('flipped')">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <span class="fe-main-tag">✦ मुख्य उत्सव ✦</span>
+                  <span class="fe-date-tag">18 Apr 2027</span>
+                  <div class="fe-icon">🔥</div>
+                  <h3>Shubh Vivah</h3>
+                  <p class="fe-day">Sunday &bull; Barat Swagat</p>
+                  <span class="fe-tap-hint">↻ Tap For Details</span>
+                </div>
+                <div class="flip-back">
+                  <h3>Shubh Vivah &amp; Barat Swagat</h3>
+                  <p class="fe-time">⏰ Sunday &bull; Evening </p>
+                  <p class="fe-desc">सात फेरों के पावन बंधन में जुड़ें दो दिल, बड़ों के आशीर्वाद संग।</p>
+                  <div class="dress-code"><span class="dc-dot" style="background:#8b1120"></span> Traditional Crimson &amp; Gold</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 7: VENUE & WHATSAPP RSVP (ENGLISH) -->
+      <section class="patrika-page" data-index="6">
+        <div class="royal-card">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+
+          <h2 class="section-heading">Venue &amp; RSVP</h2>
+          <p class="section-sub">We look forward to welcoming you</p>
+
+          <div class="venue-box">
+            <div class="venue-pin">📍</div>
+            <h3>Babu Parsauni</h3>
+            <p id="venueAddressText">Babu Parsauni, P/S Chautarwa, Bihar</p>
+
+            <div class="venue-actions">
+              <a
+                href="https://maps.app.goo.gl/enY6GD3LumfgQyR59"
+                target="_blank"
+                rel="noopener"
+                class="gold-btn"
+              >🗺️ Get Directions (Google Maps)</a>
+              <button id="copyAddressBtn" class="gold-outline-btn">📋 Copy Address</button>
+            </div>
+
+            <div class="contact-strip">
+              <a href="tel:+918709215588" class="contact-link">📞 Call Us: +91 8709215588</a>
+            </div>
+          </div>
+
+          <div class="divider"><span>❖</span></div>
+
+          <!-- WhatsApp RSVP Form & Thank You Card -->
+          <div class="rsvp-box">
+            <h3>Confirm Your Presence &amp; Send Blessings</h3>
+            <form id="rsvpForm">
+              <input type="text" id="guestName" placeholder="Your Full Name" required />
+              <textarea id="guestWish" rows="3" placeholder="Write your blessings or wishes for Neha & Rahul..."></textarea>
+              <button type="submit" class="gold-btn full-width">💬 Send on WhatsApp</button>
+            </form>
+
+            <!-- Thank You Card on Same Page -->
+            <div id="rsvpThankYouBox" class="rsvp-thankyou-box hidden">
+              <div class="ty-badge">🙏 धन्यवाद एवं सादर प्रणाम 🙏</div>
+              <h4 id="tyGuestName" class="ty-guest-name"></h4>
+              <p class="ty-message">
+                आपके स्नेह, आशीर्वाद और शुभकामनाओं के लिए <strong>शर्मा परिवार</strong> हृदय से आपका आभारी रहेगा।<br/>
+                <span>18 अप्रैल 2027</span> को सपरिवार पधारकर नेहा एवं राहुल को आशीर्वाद अवश्य दें!
+              </p>
+              <button type="button" id="sendAnotherRsvpBtn" class="gold-outline-btn">
+                ✍️ फिर से आशीर्वाद भेजें
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Pushp Varsha (Flower Shower) Button -->
+    <button id="pushpVarshaBtn" class="pushp-fab" title="पुष्प वर्षा (Flower Shower)">🌸</button>
+
+    <!-- Bottom Prev / Next Controls -->
+    <footer class="bottom-nav">
+      <button id="prevPageBtn" class="nav-arrow-btn">← Prev</button>
+      <span id="pageIndicator" class="page-indicator">1 / 7</span>
+      <button id="nextPageBtn" class="nav-arrow-btn">Next →</button>
+    </footer>
+  </div>
+
+  <!-- Full-Screen Royal Lightbox -->
+  <div id="lightbox" class="lightbox hidden" aria-hidden="true">
+    <button id="closeLightbox" class="lightbox-close" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="Photo Preview" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
